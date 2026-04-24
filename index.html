@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara Andotra — Physics & Quantum Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --ink: #1A1A18;
+      --muted: #6B6B60;
+      --accent: #2C5F2E;
+      --accent2: #8B3A3A;
+      --rule: #D4D0C8;
+      --card: #EFECE5;
+      --mono: 'DM Mono', monospace;
+      --serif: 'Playfair Display', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── LAYOUT */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── HEADER */
+    header {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--rule);
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(42px, 7vw, 68px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .contact-row a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+      transition: opacity 0.2s;
+    }
+    .contact-row a:hover { opacity: 0.6; }
+
+    /* ── NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      z-index: 100;
+      padding: 14px 0;
+      animation: fadeDown 0.6s 0.3s ease both;
+    }
+
+    nav .container {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--ink); }
+
+    /* ── SECTIONS */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--rule);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    /* ── ABOUT */
+    .about-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 620px;
+    }
+
+    .about-text p + p { margin-top: 16px; }
+
+    /* ── EXPERIENCE ENTRIES */
+    .entries { display: flex; flex-direction: column; gap: 40px; }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 32px;
+    }
+
+    .entry-meta {
+      padding-top: 3px;
+    }
+
+    .entry-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+    }
+
+    .entry-org {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .entry-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .entry-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .entry-body ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .entry-body ul li {
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 5px;
+    }
+
+    .entry-body ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--rule);
+      font-size: 12px;
+    }
+
+    /* ── SKILLS GRID */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .skill-block {
+      background: var(--card);
+      padding: 20px 22px;
+    }
+
+    .skill-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .skill-list {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── EDUCATION */
+    .edu-block {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 32px;
+    }
+
+    /* ── TAGS */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+
+    /* ── FOOTER */
+    footer {
+      padding: 48px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.3s; }
+
+    /* ── MOBILE */
+    @media (max-width: 580px) {
+      .entry, .edu-block { grid-template-columns: 1fr; }
+      .entry-meta { margin-bottom: 6px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      nav .container { gap: 20px; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="eyebrow">Physics · Quantum Research · Data Engineering</div>
+      <h1>Sara<br>Andotra<em>.</em></h1>
+      <p class="tagline">NYU Physics undergraduate researching superconducting qubit fabrication at the Shabani Lab. IBM Qiskit Advocate. Building at the intersection of quantum hardware and software.</p>
+      <div class="contact-row">
+        <span>New York, NY</span>
+        <a href="mailto:sara.andotra@gmail.com">sara.andotra@gmail.com</a>
+        <span>650-448-9958</span>
+        <a href="https://linkedin.com/in/sara-andotra" target="_blank">linkedin.com/in/sara-andotra</a>
+      </div>
+    </header>
+  </div>
+
+  <nav>
+    <div class="container">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#community">Community</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">About</div>
+      <div class="about-text">
+        <p>I'm a Physics undergraduate at NYU (B.A. Physics, minors in Mathematics and Spanish, graduating May 2026) with hands-on experience in experimental quantum device fabrication and Python-based data engineering.</p>
+        <p>My research at NYU's Shabani Lab focuses on superconducting qubit device fabrication — photolithography, e-beam lithography, thin-film deposition, SEM characterization, and low-temperature electrical transport measurements on III–V heterostructures.</p>
+        <p>Outside the lab, I build data pipelines and software tooling, contribute to open-source quantum computing ecosystems as an IBM Qiskit Advocate, and help organize global quantum programs through the Quantum Open Source Foundation.</p>
+      </div>
+    </section>
+
+    <!-- RESEARCH EXPERIENCE -->
+    <section id="research">
+      <div class="section-label">Research</div>
+      <div class="entries">
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">Jan 2025 — Present</div>
+            <div class="entry-org">NYU Shabani Lab</div>
+          </div>
+          <div>
+            <div class="entry-title">Research Assistant</div>
+            <div class="entry-body">
+              <ul>
+                <li>Fabricate hybrid superconducting quantum devices via end-to-end cleanroom processing — photolithography, e-beam lithography, Al selective etching, thin-film deposition (evaporation, sputtering)</li>
+                <li>Prepare and process III–V heterostructures (InP, InAs) using wet chemical etching and surface treatment protocols for quantum device integration</li>
+                <li>Characterize quantum materials using SEM, stylus profilometry, and electrical transport measurements to extract carrier density, mobility, and surface morphology</li>
+                <li>Build Python data analysis workflows (pandas, NumPy, matplotlib) on experimental datasets, producing reproducible outputs that inform fabrication decisions</li>
+                <li>Operated Quantum Diamond Microscope (QDM) to map magnetic field distributions across InAs/Al heterostructures, processing ODMR data in Python</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Photolithography</span>
+              <span class="tag">E-beam lithography</span>
+              <span class="tag">Thin-film deposition</span>
+              <span class="tag">SEM</span>
+              <span class="tag">Python</span>
+              <span class="tag">Transport measurements</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">Experience</div>
+      <div class="entries">
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">Mar – May 2025</div>
+            <div class="entry-org">Outamation</div>
+          </div>
+          <div>
+            <div class="entry-title">AI & Data Engineering Extern</div>
+            <div class="entry-body">
+              <ul>
+                <li>Built end-to-end RAG pipelines using LlamaIndex and Python for automated mortgage document processing</li>
+                <li>Developed Python OCR extraction tools to parse and structure unstructured document data</li>
+                <li>Evaluated and benchmarked open-source LLMs (Llama, DeepSeek) for document classification; built annotated training datasets in Label Studio</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">LlamaIndex</span>
+              <span class="tag">RAG</span>
+              <span class="tag">OCR</span>
+              <span class="tag">LLM evaluation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">May – Aug 2025</div>
+            <div class="entry-org">The Coding School</div>
+          </div>
+          <div>
+            <div class="entry-title">Quantum Summer Institute Participant</div>
+            <div class="entry-body">
+              <ul>
+                <li>Programmed and simulated multi-qubit circuits in Cirq — VQE, QAOA, error correction codes, cryptographic protocols</li>
+                <li>Developed circuit optimization strategies to reduce gate depth and improve fidelity for NISQ-era hardware</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">Cirq</span>
+              <span class="tag">VQE</span>
+              <span class="tag">QAOA</span>
+              <span class="tag">Error correction</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community">
+      <div class="section-label">Community & Advocacy</div>
+      <div class="entries">
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">Oct 2025 — Present</div>
+            <div class="entry-org">IBM Quantum</div>
+          </div>
+          <div>
+            <div class="entry-title">Qiskit Advocate</div>
+            <div class="entry-body">
+              Run and analyze benchmarking experiments on IBM Eagle 127-qubit processors. Experiment with transpilation strategies and qubit-mapping optimizations to reduce circuit depth. Contribute to the open-source quantum computing ecosystem through code, community support, and technical outreach.
+            </div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">Jun 2026</div>
+            <div class="entry-org">Unitary Foundation</div>
+          </div>
+          <div>
+            <div class="entry-title">Lead Organizer — NYU HACKday, unitaryHACK 2026</div>
+            <div class="entry-body">
+              Organizing NYU's campus hackathon for unitaryHACK 2026 — managing logistics, speaker coordination, cross-club partnerships, and participant communications for a global open-source quantum computing event.
+            </div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">2025 — Present</div>
+            <div class="entry-org">QOSF</div>
+          </div>
+          <div>
+            <div class="entry-title">Mentorship Program Organizer</div>
+            <div class="entry-body">
+              Coordinate mentor-mentee matching and logistics for the Quantum Open Source Foundation's global technical mentorship program.
+            </div>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">
+            <div class="entry-date">2026</div>
+            <div class="entry-org">IEEE Quantum Week</div>
+          </div>
+          <div>
+            <div class="entry-title">Volunteer — QSSEC26</div>
+            <div class="entry-body">
+              Selected volunteer for IEEE Quantum Week 2026 (QSSEC26), supporting conference operations and professional networking across quantum hardware and superconducting qubit tracks.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Skills & Certifications</div>
+
+      <div class="skills-grid">
+        <div class="skill-block">
+          <div class="skill-label">Programming</div>
+          <div class="skill-list">Python · Qiskit · Cirq · C · Verilog · SPICE · Arduino · Linux</div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Data & ML</div>
+          <div class="skill-list">pandas · NumPy · matplotlib · LlamaIndex · RAG pipelines · LLM evaluation · Label Studio</div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Laboratory</div>
+          <div class="skill-list">Photolithography · E-beam lithography · Thin-film deposition · SEM · Profilometry · Electrical transport · MBE</div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Tools</div>
+          <div class="skill-list">LaTeX · Git · Jupyter · Raspberry Pi · Microsoft Office Suite</div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Certifications</div>
+          <div class="skill-list">IBM Qiskit Advocate · IBM Quantum: Basics of Quantum Information · Variational Algorithms Design</div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-label">Languages</div>
+          <div class="skill-list">Spanish (Advanced) · Japanese (Conversational)</div>
+        </div>
+      </div>
+
+      <!-- Education tucked here -->
+      <div style="margin-top: 52px;">
+        <div class="section-label" style="margin-bottom: 24px;">Education</div>
+        <div class="edu-block">
+          <div class="entry-meta">
+            <div class="entry-date">Expected May 2026</div>
+            <div class="entry-org">New York University</div>
+          </div>
+          <div>
+            <div class="entry-title">B.A. Physics</div>
+            <div class="entry-body">
+              College of Arts & Sciences · Minors in Mathematics and Spanish<br>
+              Relevant: Quantum Mechanics I & II · Experimental Physics Lab I–V · Mathematical Methods · Multivariable Calculus
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Sara Andotra · New York, NY · <a href="mailto:sara.andotra@gmail.com" style="color: var(--accent); text-decoration: none;">sara.andotra@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
