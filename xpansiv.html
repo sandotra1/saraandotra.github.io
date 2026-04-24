@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sara Andotra — Xpansiv Cover Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0F0E;
+      --surface: #131614;
+      --border: #1E2420;
+      --ink: #E8EAE6;
+      --muted: #7A8C80;
+      --accent: #4CAF7D;
+      --accent-dim: #2D6B4A;
+      --accent2: #A3C4A8;
+      --serif: 'Cormorant Garamond', serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* subtle grid bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── TOP BAR */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .topbar-left {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── HEADER */
+    header {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .company-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .company-tag::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 80px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    h1 span {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 20px;
+      margin-bottom: 28px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .meta-row span { margin-right: 20px; }
+    .meta-row a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid var(--accent-dim); padding-bottom: 1px; }
+
+    /* ── LETTER BODY */
+    .letter {
+      padding: 64px 0;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .date-block {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    .salutation {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 36px;
+    }
+
+    .body-para {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #C8CCC8;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .body-para strong {
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* ── THREE PILLARS */
+    .pillars-intro {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 52px 0 24px;
+    }
+
+    .pillars { display: flex; flex-direction: column; gap: 2px; }
+
+    .pillar {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .pillar:hover { border-color: var(--accent-dim); }
+
+    .pillar-label {
+      padding: 22px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pillar-name {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.6;
+    }
+
+    .pillar-check {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .pillar-body {
+      padding: 22px 24px;
+      font-size: 13.5px;
+      color: #A8B4A8;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .pillar-body strong { color: var(--ink); font-weight: 400; }
+
+    /* ── CLOSING */
+    .closing {
+      margin-top: 52px;
+    }
+
+    .sign-off {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── FOOTER */
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MOBILE */
+    @media (max-width: 560px) {
+      .pillar { grid-template-columns: 1fr; }
+      .pillar-label { border-right: none; border-bottom: 1px solid var(--border); padding: 16px 20px; flex-direction: row; align-items: center; gap: 10px; }
+      .pillar-check { margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">Cover Letter · Summer 2026</div>
+    <div class="topbar-right">sandotra1.github.io</div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="company-tag">Xpansiv · Technology & Product Track</div>
+    <h1>Sara<br><span>Andotra</span></h1>
+    <div class="subtitle">Physics · Data Engineering · Quantum Computing</div>
+    <div class="meta-row">
+      <span>New York, NY</span>
+      <a href="mailto:sara.andotra@gmail.com">sara.andotra@gmail.com</a>
+      <span style="margin-left: 20px;">650-448-9958</span>
+      <a href="https://linkedin.com/in/sara-andotra" target="_blank" style="margin-left: 20px;">LinkedIn</a>
+    </div>
+  </header>
+
+  <!-- LETTER -->
+  <div class="letter">
+
+    <div class="date-block">
+      April 2026<br>
+      Xpansiv<br>
+      Hiring Team
+    </div>
+
+    <div class="salutation">Dear Hiring Manager,</div>
+
+    <p class="body-para">
+      I'm excited to apply for the <strong>Summer Internship Program at Xpansiv</strong>, with interest in the Technology and Product track. After learning about Xpansiv's platform — spanning registries, marketplaces, market data, and wholesale power solutions — it's clear this role needs someone who can build and iterate on software systems, analyze data rigorously, and contribute meaningfully to a fast-moving, mission-driven team. That's exactly the kind of environment where I do my best work.
+    </p>
+
+    <p class="body-para">
+      I'm a Physics undergraduate at NYU with <strong>hands-on experience building Python data pipelines, evaluating ML systems, and working in open-source software communities</strong>. I'm drawn to Xpansiv specifically because the technical work is inseparable from the mission: every pipeline, every data product, every platform decision either supports or undermines the credibility of global environmental markets. That stakes-driven context makes the engineering interesting to me in a way that goes beyond the code itself.
+    </p>
+
+    <div class="pillars-intro">Three strengths I'd bring to your team</div>
+
+    <div class="pillars">
+
+      <div class="pillar">
+        <div class="pillar-label">
+          <div class="pillar-check">✓</div>
+          <div class="pillar-name">Software &<br>Data Engineering</div>
+        </div>
+        <div class="pillar-body">
+          At Outamation, I built end-to-end Python pipelines — <strong>RAG ingestion with LlamaIndex, OCR extraction tools, and LLM benchmarking workflows</strong> — that automated document processing for a production environment. I'm comfortable taking a technical problem from design to working implementation.
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-label">
+          <div class="pillar-check">✓</div>
+          <div class="pillar-name">Analysis &<br>Research Rigor</div>
+        </div>
+        <div class="pillar-body">
+          In NYU's Shabani Lab I write and maintain <strong>Python analysis workflows (pandas, NumPy, matplotlib)</strong> on real experimental datasets, producing reproducible outputs that inform downstream decisions. I also run systematic benchmarking experiments on IBM quantum hardware, quantifying performance across circuit configurations — the same mindset needed for product analytics and data quality work.
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-label">
+          <div class="pillar-check">✓</div>
+          <div class="pillar-name">Open-Source &<br>Cross-Functional Work</div>
+        </div>
+        <div class="pillar-body">
+          As an <strong>IBM Qiskit Advocate</strong> and lead organizer of NYU's unitaryHACK 2026 HACKday, I contribute actively to open-source software ecosystems and coordinate across IBM, Unitary Foundation, and university stakeholders simultaneously. I'm used to operating in fast-moving, mission-driven environments where ownership and initiative matter.
+        </div>
+      </div>
+
+    </div>
+
+    <p class="body-para" style="margin-top: 48px;">
+      Xpansiv's position at the center of environmental commodity markets — from carbon credits to renewable energy certificates — is exactly where I want to contribute as these markets scale and mature. I'd welcome the opportunity to work alongside Xpansiv's team this summer, take real ownership of a project, and help build the infrastructure that makes climate accountability credible at a global scale.
+    </p>
+
+    <div class="closing">
+      <div class="sign-off">Warm regards,</div>
+      <div class="signature">Sara Andotra</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Sara Andotra · <a href="mailto:sara.andotra@gmail.com">sara.andotra@gmail.com</a></p>
+    <p><a href="https://sandotra1.github.io">← Back to portfolio</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
